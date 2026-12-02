@@ -1,0 +1,772 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore RushHour, an iPhone restaurant strategy game, through its presentations and technical report."><title>RushHour · Project guide</title><link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#library">Skip to documents</a><header><a href="#top" class="brand"><img src="assets/icon.png" alt="">RushHour</a><nav><a href="#library">Document library</a></nav></header><main id="top"><section class="hero" aria-labelledby="title"><div class="intro"><span class="overline">Restaurant strategy for iPhone</span><h1 id="title">RushHour</h1><p>Run a small restaurant from October to January. Choose one of 15 situations, plan each month, and see how staffing, stock and prices shape service and profit.</p></div><figure class="scene"><div class="scene-box" role="img" aria-label="Isometric view of the Little Table restaurant in RushHour, with a counter, dining tables and kitchen staff"></div><figcaption>Little Table · In-game restaurant view</figcaption></figure></section><section class="library" id="library"><h2>Explore the project</h2><p class="lead">Choose a quick overview, an engineering walkthrough or the full report.</p><div class="grid"><article class="card"><div class="thumb"><img src="assets/business.png" alt="" loading="lazy"></div><div class="copy"><span class="kind">Business overview · 9 slides</span><h3>Business presentation</h3><p>Start here for the idea, intended audience and a restaurant decision you can walk through.</p><div class="actions"><a class="button" href="previews/RushHour_Business_Presentation.pdf" aria-label="View slides — Business presentation">View slides</a><a class="secondary" download href="documents/RushHour_Business_Presentation.pptx" aria-label="Download Business presentation">PowerPoint</a></div></div></article><article class="card"><div class="thumb"><img src="assets/engineering.png" alt="" loading="lazy"></div><div class="copy"><span class="kind">Engineering walkthrough · 38 slides</span><h3>Technical presentation</h3><p>Follow a choice from the iPhone interface through the simulation engine to the monthly results.</p><div class="actions"><a class="button" href="previews/RushHour_Technical_Presentation.pdf" aria-label="View slides — Technical presentation">View slides</a><a class="secondary" download href="documents/RushHour_Technical_Presentation.pptx" aria-label="Download Technical presentation">PowerPoint</a></div></div></article><article class="card"><div class="thumb"><img src="assets/report.png" alt="" loading="lazy"></div><div class="copy"><span class="kind">Illustrated report · 44 pages</span><h3>Technical report</h3><p>Inspect the interface figures, version history, test evidence and limits of the prototype.</p><div class="actions"><a class="button" href="documents/RushHour_Technical_Report.pdf" aria-label="Open PDF — Technical report">Open PDF</a></div></div></article><article class="card"><div class="thumb md" aria-hidden="true">.md</div><div class="copy"><span class="kind">Text edition · Markdown</span><h3>Markdown report</h3><p>Read the report on this page, search its sections or take the Markdown source with you.</p><div class="actions"><a class="button" href="#reader" id="read-report" aria-label="Read on page — Markdown report">Read on page</a><a class="secondary" download href="documents/RushHour_Technical_Report.md" aria-label="Download Markdown report">Download .md</a></div></div></article></div></section><details id="reader" class="reader"><summary>Technical report reader</summary><article>
+
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#rushhour" id="toc-rushhour">RushHour</a></li>
+<li><a href="#rushhour-a-restaurant-management-learning-game" id="toc-rushhour-a-restaurant-management-learning-game">RushHour: a restaurant-management learning game</a>
+<ul>
+<li><a href="#01executive-summary" id="toc-01executive-summary">01 · Executive summary</a>
+<ul>
+<li><a href="#strongest-evidence" id="toc-strongest-evidence">Strongest evidence</a></li>
+<li><a href="#material-limits" id="toc-material-limits">Material limits</a></li>
+<li><a href="#open-licence-question" id="toc-open-licence-question">Open licence question</a></li>
+</ul></li>
+<li><a href="#02problem-and-goals" id="toc-02problem-and-goals">02 · Problem and goals</a>
+<ul>
+<li><a href="#restaurant-trade-offs-the-game-models" id="toc-restaurant-trade-offs-the-game-models">Restaurant trade-offs the game models</a></li>
+<li><a href="#intended-audiences-hypotheses" id="toc-intended-audiences-hypotheses">Intended audiences (hypotheses)</a></li>
+<li><a href="#original-requirements-and-later-owner-decisions" id="toc-original-requirements-and-later-owner-decisions">Original requirements and later owner decisions</a></li>
+</ul></li>
+<li><a href="#03requirements-and-evolution" id="toc-03requirements-and-evolution">03 · Requirements and evolution</a>
+<ul>
+<li><a href="#scripted-baseline-vs-teammate-scenario-mode" id="toc-scripted-baseline-vs-teammate-scenario-mode">Scripted baseline vs teammate scenario mode</a></li>
+</ul></li>
+<li><a href="#04product-and-screen-guide" id="toc-04product-and-screen-guide">04 · Product and screen guide</a></li>
+<li><a href="#05annotated-interface-figures" id="toc-05annotated-interface-figures">05 · Annotated interface figures</a>
+<ul>
+<li><a href="#tapping-information-is-not-selecting-a-choice" id="toc-tapping-information-is-not-selecting-a-choice">Tapping information is not selecting a choice</a></li>
+<li><a href="#previous-month-results-are-read-only" id="toc-previous-month-results-are-read-only">Previous-month results are read-only</a></li>
+</ul></li>
+<li><a href="#06application-architecture" id="toc-06application-architecture">06 · Application architecture</a>
+<ul>
+<li><a href="#command-and-state-sequence" id="toc-command-and-state-sequence">Command and state sequence</a></li>
+<li><a href="#boundaries-and-error-handling" id="toc-boundaries-and-error-handling">Boundaries and error handling</a></li>
+</ul></li>
+<li><a href="#07simulation-state-and-lifecycle" id="toc-07simulation-state-and-lifecycle">07 · Simulation state and lifecycle</a></li>
+<li><a href="#08operations-and-economics" id="toc-08operations-and-economics">08 · Operations and economics</a>
+<ul>
+<li><a href="#fixed-settings-stated-in-the-brief" id="toc-fixed-settings-stated-in-the-brief">Fixed settings stated in the brief</a></li>
+<li><a href="#try-the-stock-policy" id="toc-try-the-stock-policy">Try the stock policy</a></li>
+<li><a href="#who-moves-what-ledger-explorer" id="toc-who-moves-what-ledger-explorer">Who moves what: ledger explorer</a></li>
+<li><a href="#exact-outputs-vs-estimates" id="toc-exact-outputs-vs-estimates">Exact outputs vs estimates</a></li>
+</ul></li>
+<li><a href="#09scenario-scoring-and-decision-example" id="toc-09scenario-scoring-and-decision-example">09 · Scenario, scoring and decision example</a>
+<ul>
+<li><a href="#worked-example-weekend-staffing" id="toc-worked-example-weekend-staffing">Worked example: weekend staffing</a></li>
+</ul></li>
+<li><a href="#10persistence-accounts-and-recovery" id="toc-10persistence-accounts-and-recovery">10 · Persistence, accounts and recovery</a>
+<ul>
+<li><a href="#checkpoint-based-restart" id="toc-checkpoint-based-restart">Checkpoint-based restart</a></li>
+</ul></li>
+<li><a href="#113d-scene-and-asset-provenance" id="toc-113d-scene-and-asset-provenance">11 · 3D scene and asset provenance</a></li>
+<li><a href="#12version-comparison" id="toc-12version-comparison">12 · Version comparison</a></li>
+<li><a href="#13testing-methodology" id="toc-13testing-methodology">13 · Testing methodology</a></li>
+<li><a href="#14engine-tests-and-audit" id="toc-14engine-tests-and-audit">14 · Engine tests and audit</a>
+<ul>
+<li><a href="#test-catalog-explorer" id="toc-test-catalog-explorer">Test catalog explorer</a></li>
+<li><a href="#103-strategic-audit-explorer" id="toc-103-strategic-audit-explorer">1.0.3 strategic audit explorer</a></li>
+</ul></li>
+<li><a href="#15native-ui-and-integration-tests" id="toc-15native-ui-and-integration-tests">15 · Native UI and integration tests</a></li>
+<li><a href="#16quality-security-and-limitations" id="toc-16quality-security-and-limitations">16 · Quality, security and limitations</a></li>
+<li><a href="#17future-roadmap-and-experiments" id="toc-17future-roadmap-and-experiments">17 · Future roadmap and experiments</a></li>
+<li><a href="#18conclusion" id="toc-18conclusion">18 · Conclusion</a></li>
+<li><a href="#appendices" id="toc-appendices">Appendices</a>
+<ul>
+<li><a href="#a-architecture-at-a-glance" id="toc-a-architecture-at-a-glance">A. Architecture at a glance</a></li>
+<li><a href="#b-glossary" id="toc-b-glossary">B. Glossary</a></li>
+<li><a href="#c-version-matrix" id="toc-c-version-matrix">C. Version matrix</a></li>
+<li><a href="#d-test-traceability" id="toc-d-test-traceability">D. Test traceability</a></li>
+<li><a href="#e-source-and-asset-register" id="toc-e-source-and-asset-register">E. Source and asset register</a></li>
+<li><a href="#f-scenario-catalog" id="toc-f-scenario-catalog">F. Scenario catalog</a></li>
+<li><a href="#g-risk-register" id="toc-g-risk-register">G. Risk register</a></li>
+<li><a href="#h-reproducibility-checklist" id="toc-h-reproducibility-checklist">H. Reproducibility checklist</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<section id="rushhour" class="level2">
+<h2>RushHour</h2>
+<p>Technical report · 1 Dec 2026<br />
+Engine 1.0.3 · prototype</p>
+<p>Technical report · evidence-led</p>
+</section>
+<section id="rushhour-a-restaurant-management-learning-game" class="level1">
+<h1>RushHour: a restaurant-management learning game</h1>
+<p>How the native iPhone app, the 3D scene and the teammate simulation engine fit together, what was tested, and what is still unverified.</p>
+<p>Working prototypeNot a validated training productEngine 1.0.3 (default)Screens captured 1 Dec 2026</p>
+<p><strong>63/63</strong>engine checks in one final serial run (v1.0.3)</p>
+<p><strong>1,350</strong>simulated campaigns in the strategic audit</p>
+<p><strong>15</strong>situations, each with its own mission</p>
+<p><strong>112</strong>days per season, October to January</p>
+<p><strong>How to read this report.</strong> Every number is labelled with its source and denominator. Screens marked historical or fixture are not the current layout. Items the brief did not verify are marked <strong>Not verified</strong>. Click the numbered circles on any screenshot to see what each callout means.</p>
+<section id="01executive-summary" class="level2">
+<h2>01 · Executive summary</h2>
+<p>RushHour is a four-month restaurant simulation for iPhone. Players pick one of 15 situations, read a forecast, plan staffing, stock, pricing and promotion, watch a fixed-camera 3D restaurant, and answer decisions that pause service. The goal is to practise operational trade-offs, where helping one goal puts another under pressure.</p>
+<p>The prototype has a real portrait SwiftUI interface, a RealityKit scene, local saves and two engines: the original scripted game and a teammate-built JavaScript engine (version 1.0.3, the default) that runs through JavaScriptCore.</p>
+<section id="strongest-evidence" class="level3">
+<h3>Strongest evidence</h3>
+<p>63/63 checks passed in one final serial run of engine 1.0.3, plus an audit of 1,350 simulated campaigns.</p>
+</section>
+<section id="material-limits" class="level3">
+<h3>Material limits</h3>
+<p>Targets were tuned on the same simulations. No human playtest, no physical-device profiling, no VoiceOver review, no cloud sync.</p>
+</section>
+<section id="open-licence-question" class="level3">
+<h3>Open licence question</h3>
+<p>The teammate engine has no open-source licence implied. Its terms are uncertain.</p>
+<p><strong>Scope boundary.</strong> This report covers the iOS app and engine as supplied in the brief and the evidence packaged with release 1.0.3. It does not report learning outcomes, market demand, commercial readiness, device performance or model accuracy, and it does not treat simulated campaigns as people. Anything proposed for the future is labelled as a proposal.</p>
+</section>
+</section>
+<section id="02problem-and-goals" class="level2">
+<h2>02 · Problem and goals</h2>
+<p>Audiences and benefits below are hypotheses. No market research or learner study exists.</p>
+<section id="restaurant-trade-offs-the-game-models" class="level3">
+<h3>Restaurant trade-offs the game models</h3>
+<p><strong>Staffing vs cash</strong></p>
+<p>More hands cut waits but raise wages and fatigue effects.</p>
+<p><strong>Stock vs cash</strong></p>
+<p>Extra stock protects service but ties up cash and can spoil.</p>
+<p><strong>Price vs demand</strong></p>
+<p>A price change moves demand and margin in different directions.</p>
+<p><strong>Promotion vs reserve</strong></p>
+<p>Spending to attract guests reduces the buffer for bills.</p>
+</section>
+<section id="intended-audiences-hypotheses" class="level3">
+<h3>Intended audiences (hypotheses)</h3>
+<table>
+<thead>
+<tr>
+<th>Audience</th>
+<th>Intended use</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classroom</td>
+<td>Short, low-stakes season that makes cause and effect visible</td>
+<td>Intended, not validated</td>
+</tr>
+<tr>
+<td>Early operators</td>
+<td>Rehearse staffing, stock and pricing before real money is involved</td>
+<td>Intended, not validated</td>
+</tr>
+<tr>
+<td>Facilitated discussion</td>
+<td>Pause at decisions, compare options, read immediate effects</td>
+<td>Intended, not validated</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="original-requirements-and-later-owner-decisions" class="level3">
+<h3>Original requirements and later owner decisions</h3>
+<p><strong>Original documents</strong></p>
+<p>Fixed-angle view with sprites, a scripted baseline. Source: <code>docs/GAME_PLAN.md</code>.</p>
+<p><strong>Owner decisions made later</strong></p>
+<p>Native Swift, real 3D, portrait only, local save, no voice. Source: <code>docs/STATUS.md</code>.</p>
+<p>Check the latest app files against historical documents wherever statements differ.</p>
+</section>
+</section>
+<section id="03requirements-and-evolution" class="level2">
+<h2>03 · Requirements and evolution</h2>
+<ol type="1">
+<li><strong>Initial scope</strong> Fixed-angle, sprite-based restaurant; scripted baseline game. <code>docs/GAME_PLAN.md</code></li>
+<li><strong>Owner decisions</strong> Native Swift app, real 3D (RealityKit), portrait layout, local save, no voice. <code>docs/STATUS.md</code></li>
+<li><strong>Teammate engine arrives</strong> Packages <code>rushhour-engine</code> to <code>rushhour-engine 4</code>; versions 1.0.0 to 1.0.3. <code>rushhour-engine 4/RELEASE-NOTES.md</code></li>
+<li><strong>Scenario-first missions</strong> Version 1.0.3 adds strategic scenario mode and 15 scenario-specific objectives; teammate engine becomes the default.</li>
+</ol>
+<section id="scripted-baseline-vs-teammate-scenario-mode" class="level3">
+<h3>Scripted baseline vs teammate scenario mode</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Scripted baseline</th>
+<th>Teammate engine 1.0.3 (default)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Role</td>
+<td>Original game</td>
+<td>Active scenario simulation</td>
+</tr>
+<tr>
+<td>Selectable</td>
+<td>Yes, in Settings</td>
+<td>Default</td>
+</tr>
+<tr>
+<td>Saves</td>
+<td>Own local namespace</td>
+<td>Own local namespace</td>
+</tr>
+<tr>
+<td>Decisions interrupt service</td>
+<td>Not documented in the brief</td>
+<td>Yes, possibly more than once</td>
+</tr>
+<tr>
+<td>Hosted by</td>
+<td>Native Swift (<code>ScriptedEngine</code>)</td>
+<td>JavaScriptCore + JSON (<code>JavaScriptEngine</code>)</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="04product-and-screen-guide" class="level2">
+<h2>04 · Product and screen guide</h2>
+<p>Pick a screen. Each entry gives purpose, inputs, outputs, state changes, information controls, a capture and failure cases.</p>
+<p><strong>Capture status.</strong> Fresh teammate-engine captures are still needed for the signed-in account, change-situation confirmation and final results. Their layouts are not drawn here.</p>
+</section>
+<section id="05annotated-interface-figures" class="level2">
+<h2>05 · Annotated interface figures</h2>
+<p>Figures A and B are current captures. C to E are dated historical captures used only to show how components evolved.</p>
+<section id="tapping-information-is-not-selecting-a-choice" class="level3">
+<h3>Tapping information is not selecting a choice</h3>
+<ol type="1">
+<li><strong>Tap the info button.</strong> Opens a focused explanation. No state changes.</li>
+<li><strong>Read the immediate effects.</strong> The engine computes exact effects on a copy of the current state.</li>
+<li><strong>Select an option.</strong> A separate action.</li>
+<li><strong>Confirm the reply.</strong> Commits it and service resumes.</li>
+</ol>
+<p><strong>One captured state.</strong> Emergency stock costs $416 now (cash $11,642 to $11,226) and adds 85 servings (255 to 340). Later events remain uncertain; no numeric random choice-effect range is implemented.</p>
+</section>
+<section id="previous-month-results-are-read-only" class="level3">
+<h3>Previous-month results are read-only</h3>
+<p>Completed months open from the four-month progress grid and show recorded values only. Later months stay pending. Choices from a month are replaced only through the separate, confirmed restart flow (section 10).</p>
+</section>
+</section>
+<section id="06application-architecture" class="level2">
+<h2>06 · Application architecture</h2>
+<p>SwiftUI on top, a native engine protocol underneath, two engines behind it. Diagrams are conceptual and drawn from the brief; verify names against <code>docs/INTEGRATION.md</code>.</p>
+<pre class="mermaid"><code>flowchart TD
+  UI[&quot;SwiftUI AppShellscreens and navigation&quot;] --&gt; AM[&quot;AppModelowns state, sends commands&quot;]
+  AM --&gt; P{{&quot;RushHourEngine protocol&quot;}}
+  P --&gt; JS[&quot;JavaScriptEngineJavaScriptCore + JSONteammate engine 1.0.3&quot;]
+  P --&gt; SC[&quot;ScriptedEngineoriginal game&quot;]
+  AM --&gt; AR[(&quot;Local archiveversioned envelope&quot;)]
+  AM --&gt; RK[&quot;RealityKit scenefixed camera, decorative clock&quot;]</code></pre>
+<section id="command-and-state-sequence" class="level3">
+<h3>Command and state sequence</h3>
+<pre class="mermaid"><code>sequenceDiagram
+  participant P as Player
+  participant UI as SwiftUI
+  participant M as AppModel
+  participant E as Engine (JS bridge)
+  participant S as Local archive
+  P-&gt;&gt;UI: tap a choice
+  UI-&gt;&gt;M: intent
+  M-&gt;&gt;E: command as JSON
+  alt valid in current phase
+    E--&gt;&gt;M: new state
+    M-&gt;&gt;S: save envelope
+    M--&gt;&gt;UI: publish state
+  else wrong phase or bad input
+    E--&gt;&gt;M: error, state unchanged
+    M--&gt;&gt;UI: show error
+  end
+  UI--&gt;&gt;P: updated screen</code></pre>
+</section>
+<section id="boundaries-and-error-handling" class="level3">
+<h3>Boundaries and error handling</h3>
+<table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Rule</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App to engine</td>
+<td>Only the engine protocol; JSON across the JavaScriptCore bridge</td>
+<td><code>docs/INTEGRATION.md</code></td>
+</tr>
+<tr>
+<td>Invalid commands</td>
+<td>Wrong-phase or invalid-input commands are rejected; state unchanged</td>
+<td>T07, T08</td>
+</tr>
+<tr>
+<td>Corrupt or legacy saves</td>
+<td>Handled without crashing the engine</td>
+<td>T18, S10</td>
+</tr>
+<tr>
+<td>Rendering</td>
+<td>RealityKit reads state and never decides results</td>
+<td>T01 determinism; design rule</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>None needed for play; optional sign-in only</td>
+<td><code>docs/STATUS.md</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="07simulation-state-and-lifecycle" class="level2">
+<h2>07 · Simulation state and lifecycle</h2>
+<p>Select a phase. The engine, not the animation, moves between phases.</p>
+<p><strong>State</strong></p>
+<p>Phase, calendar position, cash, stock, staff, rating, popularity, commitments and history.</p>
+<p><strong>Seed and RNG streams</strong></p>
+<p>A seed starts independent random streams so one domain's draws do not shift another's.</p>
+<p><strong>Deterministic replay</strong></p>
+<p>Same seed, same state and same ordered inputs give the same result (T01). Bounded replay: S08.</p>
+<p><strong>Carryovers</strong></p>
+<p>Cash, stock, rating, popularity and obligations pass into the next month.</p>
+<p><strong>Render timing.</strong> RealityKit animates on its own clock. Frame rate cannot change a simulation result.</p>
+<p>Sources: <code>RELEASE-NOTES.md</code>, <code>TEST-REPORT.txt</code> (T01, T07, T08, S08). Command names are in <code>docs/INTEGRATION.md</code>; not reproduced.</p>
+</section>
+<section id="08operations-and-economics" class="level2">
+<h2>08 · Operations and economics</h2>
+<section id="fixed-settings-stated-in-the-brief" class="level3">
+<h3>Fixed settings stated in the brief</h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Range or options</th>
+<th>Cost or effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Staffing level</td>
+<td>1 to 5</td>
+<td>Wages scale with level; fatigue matters</td>
+</tr>
+<tr>
+<td>Training</td>
+<td>On or off</td>
+<td>$300, delayed effect</td>
+</tr>
+<tr>
+<td>Stock level</td>
+<td>Lean 85%, Standard 105%, Extra 135%</td>
+<td>Share of baseline weekly demand</td>
+</tr>
+<tr>
+<td>Backup supplier</td>
+<td>On or off</td>
+<td>$250 per month; 4% ingredient unit-cost premium when active</td>
+</tr>
+<tr>
+<td>Menu price</td>
+<td>-10% to +15%</td>
+<td>Moves demand</td>
+</tr>
+<tr>
+<td>Promotion</td>
+<td>None, weekday deal, loyalty stamps, local ads</td>
+<td>Budget $0 to $2,000 in $100 steps; modelled lift capped at $1,000</td>
+</tr>
+<tr>
+<td>Cash reserve</td>
+<td>Amount</td>
+<td>Protects discretionary spending only, not mandatory bills</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="try-the-stock-policy" class="level3">
+<h3>Try the stock policy</h3>
+<p>Baseline weekly demand (servings, your own example)</p>
+<p>Plain multiplication of the stated percentages. Not an engine output.</p>
+</section>
+<section id="who-moves-what-ledger-explorer" class="level3">
+<h3>Who moves what: ledger explorer</h3>
+<p><strong>Cash is not profit.</strong> A purchase lowers cash at once and raises inventory. Profit is recognized as stock is used and as catering is earned. Real example from capture B: $416 spent now, cash $11,642 to $11,226.</p>
+</section>
+<section id="exact-outputs-vs-estimates" class="level3">
+<h3>Exact outputs vs estimates</h3>
+<p>Exact engine outputs</p>
+<p>Ledger entries, immediate effects of a decision on a copy of state, plan costs, seeded results.</p>
+<p>Estimates</p>
+<p>Plan preview (delivery risk, projected demand and stock), forecast demand vs capacity, and any note about future events.</p>
+<p>Other mechanisms: demand variance with volatility (T10), staffing fatigue and waits (T16), delayed training, deliveries and spoilage, queues, rating and popularity, commitments and catering (T14). The displayed wait is a <strong>season average</strong>; no monthly wait is a public result.</p>
+</section>
+</section>
+<section id="09scenario-scoring-and-decision-example" class="level2">
+<h2>09 · Scenario, scoring and decision example</h2>
+<p>Each of the 15 situations has its own starting conditions, goal thresholds and scoring components. Business health (cash, profit, rating) is separate from whether the mission criteria were met. A cash crisis caps the score. Scores are not comparable across scenarios with different weights.</p>
+<p><strong>Tuned targets.</strong> Targets were tuned using simulation results. Exact weights and thresholds: <code>RELEASE-NOTES.md</code> (not reproduced here).</p>
+<section id="worked-example-weekend-staffing" class="level3">
+<h3>Worked example: weekend staffing</h3>
+<p>Variable volatility, seed 42, packaged 1.0.3 audit. One simulated run, not a general finding. Profit and overload use separate scales.</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Season profit</th>
+<th>Overloaded Fri-Sun days</th>
+<th>Margin</th>
+<th>Objective (65% or less)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Margin</td>
+<td>$15,425</td>
+<td>81.25%</td>
+<td>not stated</td>
+<td>Missed</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>$7,076</td>
+<td>56.25%</td>
+<td>7.18%</td>
+<td>Met (both criteria)</td>
+</tr>
+</tbody>
+</table>
+<p>Source: <code>rushhour-engine 4/RELEASE-NOTES.md</code>. Do not infer that every seed behaves this way, or any causal effect.</p>
+</section>
+</section>
+<section id="10persistence-accounts-and-recovery" class="level2">
+<h2>10 · Persistence, accounts and recovery</h2>
+<p><strong>Local saves</strong></p>
+<p>Guest and local progress live on the iPhone. A versioned app envelope wraps the engine's own serialization; files are replaced with a backup kept. Each engine has its own namespace. <code>docs/LOCAL_SAVES.md</code>, T18</p>
+<p><strong>Accounts are separate</strong></p>
+<p>Optional email-link sign-in works when configured; the owner reported sign-in, restore and sign-out in the simulator. Google and Apple need provider setup. No cloud sync or email one-time code is claimed.</p>
+<section id="checkpoint-based-restart" class="level3">
+<h3>Checkpoint-based restart</h3>
+<p>Restarting an earlier month needs confirmation, keeps earlier completed months and replaces choices from the selected month onward. Progress is retained for completed months.</p>
+</section>
+</section>
+<section id="113d-scene-and-asset-provenance" class="level2">
+<h2>11 · 3D scene and asset provenance</h2>
+<p>A fixed-camera RealityKit scene shows the restaurant. Animated Kenney characters and furniture are converted to USDZ. Choreography is decorative: the scene is representative, not a per-customer simulation, and it needs no live camera rotation, model service or language model.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Origin</th>
+<th>Rights note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Food, furniture, mini characters</td>
+<td>Kenney, converted to USDZ derivatives</td>
+<td>CC0; keep the exact notices from <code>docs/LICENSES.md</code></td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Original app UI</td>
+<td>Project-owned</td>
+</tr>
+<tr>
+<td>System frameworks</td>
+<td>Apple (SwiftUI, RealityKit, JavaScriptCore)</td>
+<td>Apple resources</td>
+</tr>
+<tr>
+<td>Teammate engine</td>
+<td>Teammate-authored JavaScript</td>
+<td>No open-source licence implied; terms uncertain</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="12version-comparison" class="level2">
+<h2>12 · Version comparison</h2>
+<p><strong>1.0.2 caveat.</strong> The full serial run was 52/53 because T23 measured 8.66 ms against a &lt;5 ms limit. T23 passed on an isolated rerun. There was no single all-green full run. Earlier results are not tests of 1.0.3 and no timing is a phone benchmark.</p>
+</section>
+<section id="13testing-methodology" class="level2">
+<h2>13 · Testing methodology</h2>
+<p>This report catalogs tests rather than quoting a pass count. For each family it records purpose, fixture, assertion, result, environment, source and limitation. Three kinds of evidence stay separate:</p>
+<p>Source-reported</p>
+<p>Engine results packaged in <code>TEST-REPORT.txt</code> and release notes. Not re-run for this report.</p>
+<p>Agent-run iOS checks</p>
+<p>Simulator journeys recorded in <code>docs/SIMULATOR_QA.md</code>. Dates and simulator model: see that file.</p>
+<p>Owner-reported</p>
+<p>Email-link sign-in, offline, contrast and Reduce Motion observations.</p>
+<p><strong>Reproduction record.</strong> For any reproduced test, record environment, commit or version, input seed, policy, expected result, observed result and artifacts. Copy commands exactly from current project documentation; none is invented here.</p>
+</section>
+<section id="14engine-tests-and-audit" class="level2">
+<h2>14 · Engine tests and audit</h2>
+<section id="test-catalog-explorer" class="level3">
+<h3>Test catalog explorer</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Family</th>
+<th>What it checks</th>
+<th>Source status</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</section>
+<section id="103-strategic-audit-explorer" class="level3">
+<h3>1.0.3 strategic audit explorer</h3>
+<p><strong>Campaign level</strong></p>
+<p>718 met</p>
+<p>632 not</p>
+<p>718 / 1,350 = 53.2% (derived). Condition: every scenario target, positive recognized season profit, no negative month-end cash.</p>
+<p><strong>Case level (situation × volatility × seed)</strong></p>
+<p>132 with a success</p>
+<p>3</p>
+<p>132 / 135 = 97.8% (derived). Three sampled cases had no successful strategy.</p>
+<ul>
+<li>All 45 situation-volatility combinations had a success across seeds.</li>
+<li>Eight strategies led score at least once; none led every case.</li>
+<li>Separate: the 1.0.2 mission audit of 2,025 campaigns is not merged into these counts.</li>
+</ul>
+<p><strong>Limits.</strong> Targets were tuned using simulation results. This is sampled internal evidence: not 1,350 people, not independent validation, not market traction, not proof of universal balance. No holdout set exists.</p>
+<p>Also reported: purity lint over 33 source files and 25 schema fixtures. Omitted or failed checks: T23 timing failed once in the 1.0.2 full run. Sources: <code>STRATEGIC-AUDIT.json</code>, <code>scripts/strategic-audit.mjs</code>.</p>
+</section>
+</section>
+<section id="15native-ui-and-integration-tests" class="level2">
+<h2>15 · Native UI and integration tests</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Type</th>
+<th>Engine mode</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simulator navigation, welcome to results</td>
+<td>Agent-run</td>
+<td>Teammate</td>
+<td><code>docs/SIMULATOR_QA.md</code>; results screen needs a fresh capture</td>
+</tr>
+<tr>
+<td>Draft planning and preview</td>
+<td>Agent-run</td>
+<td>Teammate</td>
+<td>Captures 09, 10, 11</td>
+</tr>
+<tr>
+<td>Info button vs selection</td>
+<td>Agent-run</td>
+<td>Teammate</td>
+<td>Capture 12 (B)</td>
+</tr>
+<tr>
+<td>Prior-month results read-only</td>
+<td>Agent-run</td>
+<td>Scripted fixture</td>
+<td>Captures 06, 14</td>
+</tr>
+<tr>
+<td>Save and restore, change situation, restart</td>
+<td>Agent-run</td>
+<td>Both</td>
+<td><code>docs/LOCAL_SAVES.md</code>, capture 15</td>
+</tr>
+<tr>
+<td>Email-link sign-in, restore, sign-out</td>
+<td>Owner-reported</td>
+<td>Simulator</td>
+<td>Owner statement</td>
+</tr>
+<tr>
+<td>Offline, contrast, Reduce Motion</td>
+<td>Owner-reported</td>
+<td>n/a</td>
+<td>Owner statement</td>
+</tr>
+<tr>
+<td>VoiceOver, iOS 18 minimum, physical device</td>
+<td>Not verified</td>
+<td>n/a</td>
+<td>Open gaps</td>
+</tr>
+</tbody>
+</table>
+<p>Date, simulator model and iOS version for each agent-run check are in <code>docs/SIMULATOR_QA.md</code>; that file was not independently read for this report.</p>
+</section>
+<section id="16quality-security-and-limitations" class="level2">
+<h2>16 · Quality, security and limitations</h2>
+<p><strong>Sign-in and storage</strong></p>
+<p>Optional Supabase email sign-in, session in the keychain, progress stored locally. Developer entitlements are required for provider sign-in. No cloud sync.</p>
+<p><strong>Unresolved</strong></p>
+<p>Physical-device performance, memory and storage; a documented intermittent blank first simulator frame (deferred); iOS 18 and VoiceOver not independently verified; engine licence uncertainty.</p>
+<p>The risk register in Appendix G lists each item with status, consequence and next check.</p>
+</section>
+<section id="17future-roadmap-and-experiments" class="level2">
+<h2>17 · Future roadmap and experiments</h2>
+<p><strong>Proposals only.</strong> None of these is built. Deterministic game rules stay unchanged unless explicitly redesigned.</p>
+</section>
+<section id="18conclusion" class="level2">
+<h2>18 · Conclusion</h2>
+<p><strong>Achieved:</strong> a working portrait iPhone prototype with a real 3D scene, 15 situations, local saves, two engines, immediate decision previews, and a documented engine suite (63/63 in one final 1.0.3 run) with a 1,350-campaign simulated audit.</p>
+<p><strong>Boundaries:</strong> no human playtest or learning evidence, no physical-device profiling, no VoiceOver or minimum-iOS review, no cloud sync, Google and Apple sign-in not configured, and the teammate engine licence is unresolved. Everything marked proposed remains a proposal.</p>
+</section>
+<section id="appendices" class="level2">
+<h2>Appendices</h2>
+<section id="a-architecture-at-a-glance" class="level3">
+<h3>A. Architecture at a glance</h3>
+<p><strong>UI</strong></p>
+<p>SwiftUI AppShell</p>
+<p><strong>State</strong></p>
+<p>AppModel</p>
+<p><strong>Engines</strong></p>
+<p>JavaScriptEngine / ScriptedEngine</p>
+<p><strong>Side</strong></p>
+<p>RealityKit, local archive</p>
+</section>
+<section id="b-glossary" class="level3">
+<h3>B. Glossary</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</section>
+<section id="c-version-matrix" class="level3">
+<h3>C. Version matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Full record</th>
+<th>Feature</th>
+<th>Caveat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0.0</td>
+<td>35/35</td>
+<td>Ledger, inventory, validated V1</td>
+<td>Pre-dates guidance and missions</td>
+</tr>
+<tr>
+<td>1.0.1</td>
+<td>43/43</td>
+<td>Guidance, exact immediate previews</td>
+<td>Not a test of 1.0.3</td>
+</tr>
+<tr>
+<td>1.0.2</td>
+<td>52/53; T23 passed alone</td>
+<td>Mission assessment</td>
+<td>8.66 ms vs &lt;5 ms; no all-green run</td>
+</tr>
+<tr>
+<td>1.0.3</td>
+<td>63/63</td>
+<td>Strategic scenario mode</td>
+<td>Audit is simulation only</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="d-test-traceability" class="level3">
+<h3>D. Test traceability</h3>
+<p>See the explorer in section 14: T01-T23, R01-R08, G01-G08, M01-M10, S01-S10 and four smoke checks (23 + 8 + 8 + 10 + 10 + 4 = 63).</p>
+</section>
+<section id="e-source-and-asset-register" class="level3">
+<h3>E. Source and asset register</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Location (relative to APP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Release notes, test report</td>
+<td><code>rushhour-engine 4/RELEASE-NOTES.md</code>, <code>TEST-REPORT.txt</code></td>
+</tr>
+<tr>
+<td>Strategic audit</td>
+<td><code>rushhour-engine 4/STRATEGIC-AUDIT.json</code>, <code>scripts/strategic-audit.mjs</code></td>
+</tr>
+<tr>
+<td>Status, integration, build</td>
+<td><code>docs/STATUS.md</code>, <code>INTEGRATION.md</code>, <code>NATIVE_BUILD.md</code></td>
+</tr>
+<tr>
+<td>Saves, QA</td>
+<td><code>docs/LOCAL_SAVES.md</code>, <code>SIMULATOR_QA.md</code></td>
+</tr>
+<tr>
+<td>Licences and notices</td>
+<td><code>docs/LICENSES.md</code></td>
+</tr>
+<tr>
+<td>Change records</td>
+<td><code>docs/changes/2026-12-01-004.json</code> to <code>-005.json</code></td>
+</tr>
+<tr>
+<td>Initial scope</td>
+<td><code>docs/GAME_PLAN.md</code></td>
+</tr>
+<tr>
+<td>Prior packages</td>
+<td><code>rushhour-engine</code>, <code>rushhour-engine 2</code>, <code>rushhour-engine 3</code></td>
+</tr>
+<tr>
+<td>Reference deck</td>
+<td><code>RushHour_Updated_Screenshots.pptx</code> (parent folder)</td>
+</tr>
+</tbody>
+</table>
+<p>These files were named in the brief; their contents were not re-read for this report.</p>
+</section>
+<section id="f-scenario-catalog" class="level3">
+<h3>F. Scenario catalog</h3>
+<p>Fifteen situations in five categories. Only the entries visible in supplied captures are listed; the rest are <strong>Not verified</strong> here.</p>
+<table>
+<thead>
+<tr>
+<th>Category (as shown)</th>
+<th>Situation (as shown)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supply and inventory</td>
+<td>Your main supplier is unreliable · You have too much aging stock · You rely on one supplier</td>
+</tr>
+<tr>
+<td>Promotion and demand</td>
+<td>Weekdays are too quiet · Customers wait for discounts · Great food, but few people know you</td>
+</tr>
+<tr>
+<td>Staffing and capacity</td>
+<td>Your kitchen struggles at busy times · (more below the visible part of the list)</td>
+</tr>
+<tr>
+<td>Two more categories, eight more situations</td>
+<td>Not visible in supplied captures. The audit also covers a weekend-staffing scenario.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="g-risk-register" class="level3">
+<h3>G. Risk register</h3>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Status</th>
+<th>Consequence</th>
+<th>Next check</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</section>
+<section id="h-reproducibility-checklist" class="level3">
+<h3>H. Reproducibility checklist</h3>
+<p>RushHour technical report · generated 1 Dec 2026 from the supplied brief and screenshots. Not a validation report.</p>
+</section>
+</section>
+</section>
+</article></details></main><footer><span>RushHour · Project guide</span><a href="https://github.com/Daksh1511/rushhour-guide">View on GitHub</a></footer><script>const reader=document.getElementById('reader');function reveal(){if(location.hash.length>1){const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target && reader.contains(target)){reader.open=true;target.scrollIntoView();}}}document.getElementById('read-report').addEventListener('click',()=>reader.open=true);addEventListener('hashchange',reveal);reveal();</script></body></html>
